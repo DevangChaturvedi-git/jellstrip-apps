@@ -139,7 +139,6 @@ alt-shift-cmd-m = "exec-and-forget JT_W=84 JT_H=24 jt-float jt-np"
 alt-shift-cmd-t = "exec-and-forget jt-tui ssh -t root@192.168.1.200 btop"
 alt-comma = "exec-and-forget jt-shell notifications"
 alt-n = "exec-and-forget jt-shell notifications"
-alt-ctrl-r = "exec-and-forget jt-relay-toggle"
 alt-ctrl-s = "exec-and-forget jt-shell srv"
 alt-r = 'mode resize'
 alt-shift-semicolon = 'mode service'

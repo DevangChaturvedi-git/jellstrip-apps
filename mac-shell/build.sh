@@ -1,5 +1,5 @@
 #!/bin/bash
-S="$HOME/Desktop/octo-src/claude-relay/mac/shell"; A="$HOME/Applications/a@.app"; ID="JellsTrip Local Signing"
+S="$(cd "$(dirname "$0")" && pwd)"; A="$HOME/Applications/a@.app"; ID="JellsTrip Local Signing"
 # one stable local signing identity, so macOS remembers a@'s permissions across rebuilds
 if ! security find-certificate -c "$ID" ~/Library/Keychains/login.keychain-db >/dev/null 2>&1; then
   T=$(mktemp -d); cd "$T"

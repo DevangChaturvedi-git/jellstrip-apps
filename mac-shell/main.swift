@@ -263,7 +263,7 @@ enum Files {
         guard q.count >= 2, !pending.contains(q) else { return nil }; pending.insert(q)
         DispatchQueue.global(qos: .userInitiated).async {
             let safe = q.replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "\"", with: "")
-            let out = sh("mdfind -onlyin ~ \"kMDItemDisplayName == '*\(safe)*'cd\" | grep -vE '/Library/|/\\.|\\.app/|/node_modules/|/octo-src/claude-relay/(apk|iconcheck)' | head -60").split(separator: "\n").map(String.init)
+            let out = sh("mdfind -onlyin ~ \"kMDItemDisplayName == '*\(safe)*'cd\" | grep -vE '/Library/|/\\.|\\.app/|/node_modules/' | head -60").split(separator: "\n").map(String.init)
             let ranked = out.sorted { a, b in
                 let sa = score(((a as NSString).lastPathComponent as NSString).deletingPathExtension, q) * 10 - a.split(separator: "/").count + (["/Documents/", "/Desktop/", "/Downloads/"].contains { a.contains($0) } ? 60 : 0) - (["/src/", "/test/", "/build/", "/.git/", "/vendor/"].contains { a.contains($0) } ? 80 : 0)
                 let sb = score(((b as NSString).lastPathComponent as NSString).deletingPathExtension, q) * 10 - b.split(separator: "/").count + (["/Documents/", "/Desktop/", "/Downloads/"].contains { b.contains($0) } ? 60 : 0) - (["/src/", "/test/", "/build/", "/.git/", "/vendor/"].contains { b.contains($0) } ? 80 : 0)
@@ -1029,7 +1029,6 @@ enum Providers {
             Row(icon: "󱂬", title: "No window gaps", hint: "⌥⇧ ⌫", on: st("nogaps"), keep: true, run: run("jt-toggle gaps")),
             Row(icon: "󰂵", title: "Terminal transparency", hint: "⌥ ⌫", keep: true, run: run("jt-toggle transparency")),
             Row(icon: "󰕮", title: "Tiling on / off", keep: true, run: run("aerospace enable toggle")),
-            Row(icon: "󰚩", title: "Claude access (relay)", sub: "lets Claude run commands on this Mac", hint: "⌥⌃ R", on: !sh("pgrep -f jt-relay").isEmpty, keep: true, run: run("jt-relay-toggle"))])]
         case "style": return [Sec(title: "", rows: [
             Row(icon: "󰏘", title: "Theme", hint: "⌥⌃ T", go: "mode:theme"),
             Row(icon: "󰸉", title: "Background", hint: "⌥⌃ space", go: "mode:background"),
@@ -2249,7 +2248,7 @@ final class App: NSObject, NSApplicationDelegate {
                 v0: do { self.win.contentView?.needsDisplay = true; self.win.contentView?.layoutSubtreeIfNeeded(); self.win.displayIfNeeded() }
                 guard let v = self.win.contentView, let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }
                 v.cacheDisplay(in: v.bounds, to: rep)
-                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: HOME + "/Desktop/octo-src/claude-relay/iconcheck/snap-" + (m.isEmpty ? "menu" : m.replacingOccurrences(of: "/", with: "-")) + ".png"))
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: HOME + "/.config/jellstrip/snaps/snap-" + (m.isEmpty ? "menu" : m.replacingOccurrences(of: "/", with: "-")) + ".png"))
                 self.hide()
             }
             return

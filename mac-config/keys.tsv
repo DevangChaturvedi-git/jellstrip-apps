@@ -79,7 +79,6 @@ alt-shift-cmd-m	⌥ ⇧ ⌘ M	apps	terminal music player	x:JT_W=84 JT_H=24 jt-fl
 alt-shift-cmd-t	⌥ ⇧ ⌘ T	server	server stats (btop)	x:jt-tui ssh -t root@192.168.1.200 btop
 alt-comma	⌥ ,	panels	notifications	x:jt-shell notifications
 alt-n	⌥ N	panels	notifications	x:jt-shell notifications
-alt-ctrl-r	⌥ ⌃ R	system	claude access (relay) on/off	x:jt-relay-toggle
 alt-ctrl-s	⌥ ⌃ S	server	server panel (status, apps, backups)	x:jt-shell srv
 alt-ctrl-y	⌥ ⌃ Y	phone	call: answer on phone	x:jt-shell call/answer
 alt-ctrl-x	⌥ ⌃ X	phone	call: decline	x:jt-shell call/decline

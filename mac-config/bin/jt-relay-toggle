@@ -1,6 +1,0 @@
-#!/bin/bash
-# start / stop the Claude relay (only runs when you want it)
-if pgrep -f "jt-relay" >/dev/null; then
-  pkill -f "local/bin/jt-relay"; osascript -e 'quit app "JellsTrip Relay"' >/dev/null 2>&1; m="Claude access off"; i="󰚌"
-else open -a "$HOME/Applications/JellsTrip Relay.app"; m="Claude access on"; i="󰚩"; fi
-sleep 0.5; sketchybar --trigger jt_toggle; jt-notify "$m" "relay" "$i"
