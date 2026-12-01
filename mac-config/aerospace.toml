@@ -1,0 +1,198 @@
+# JellsTrip Mac — Omarchy-style tiling. Option (⌥) is "Super".
+config-version = 2
+start-at-login = true
+after-startup-command = ['exec-and-forget /opt/homebrew/bin/borders']
+exec-on-workspace-change = ['/bin/bash', '-c', '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
+on-focus-changed = ['exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_focus_change']
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 24
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+automatically-unhide-macos-hidden-apps = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[key-mapping]
+preset = 'qwerty'
+
+[exec]
+inherit-env-vars = true
+[exec.env-vars]
+PATH = '/Users/devangchaturvedi/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
+
+[gaps]
+inner.horizontal = 10
+inner.vertical   = 10
+outer.left       = 10
+outer.bottom     = 10
+outer.top        = [{ monitor.'built-in' = 8 }, 46]
+outer.right      = 10
+
+[mode.main.binding]
+alt-space = "exec-and-forget jt-shell menu"
+alt-cmd-space = "exec-and-forget ~/.local/bin/jt-shell menu"
+alt-k = "exec-and-forget jt-shell keys"
+alt-esc = "exec-and-forget jt-shell menu/system"
+alt-ctrl-c = "exec-and-forget jt-shell menu/trigger"
+alt-ctrl-o = "exec-and-forget jt-shell menu/trigger"
+alt-ctrl-space = "exec-and-forget jt-shell background"
+alt-ctrl-w = "exec-and-forget jt-shell background"
+alt-ctrl-shift-space = "exec-and-forget jt-shell theme"
+alt-ctrl-t = "exec-and-forget jt-shell theme"
+alt-backspace = "exec-and-forget jt-toggle transparency"
+alt-shift-backspace = "exec-and-forget jt-toggle gaps"
+alt-shift-space = "exec-and-forget jt-toggle bar"
+alt-enter = "exec-and-forget jt-newterm"
+alt-shift-enter = "exec-and-forget open -a Firefox"
+alt-shift-b = "exec-and-forget open -a Firefox"
+alt-shift-f = "exec-and-forget open ~"
+alt-shift-n = "exec-and-forget jt-tui nvim"
+alt-shift-c = "exec-and-forget open -a \"Visual Studio Code\""
+alt-shift-o = "exec-and-forget open -a Obsidian"
+alt-shift-slash = "exec-and-forget open -a Bitwarden"
+alt-shift-a = "exec-and-forget open -a Claude"
+alt-shift-ctrl-a = "exec-and-forget jt-tui claude"
+alt-shift-t = "exec-and-forget jt-tui btop"
+alt-shift-q = "exec-and-forget open -a Calculator"
+alt-shift-y = "exec-and-forget open https://yt.adi.arpa/adi/"
+alt-shift-m = "exec-and-forget open \"https://yt.adi.arpa/adi/#/music\""
+alt-shift-s = "exec-and-forget open https://search.adi.arpa/"
+alt-shift-j = "exec-and-forget open -a \"Jellyfin Media Player\""
+alt-shift-d = "exec-and-forget jt-tui ssh -t root@192.168.1.200 pct exec 101 -- lazydocker"
+alt-shift-p = "exec-and-forget jt-tui ssh root@192.168.1.200"
+alt-w = "close --quit-if-last-window"
+alt-q = "close --quit-if-last-window"
+alt-j = "layout tiles horizontal vertical"
+alt-t = "layout floating tiling"
+alt-o = "layout floating"
+alt-f = "fullscreen"
+alt-ctrl-f = "macos-native-fullscreen"
+alt-l = "layout tiles accordion"
+alt-m = "macos-native-minimize"
+alt-left = "focus left"
+alt-right = "focus right"
+alt-up = "focus up"
+alt-down = "focus down"
+alt-shift-left = "move left"
+alt-shift-right = "move right"
+alt-shift-up = "move up"
+alt-shift-down = "move down"
+alt-minus = "resize smart -60"
+alt-equal = "resize smart +60"
+alt-shift-minus = "resize height -60"
+alt-shift-equal = "resize height +60"
+alt-1 = "workspace 1"
+alt-2 = "workspace 2"
+alt-3 = "workspace 3"
+alt-4 = "workspace 4"
+alt-5 = "workspace 5"
+alt-6 = "workspace 6"
+alt-7 = "workspace 7"
+alt-8 = "workspace 8"
+alt-9 = "workspace 9"
+alt-shift-1 = ["move-node-to-workspace 1", "workspace 1"]
+alt-shift-2 = ["move-node-to-workspace 2", "workspace 2"]
+alt-shift-3 = ["move-node-to-workspace 3", "workspace 3"]
+alt-shift-4 = ["move-node-to-workspace 4", "workspace 4"]
+alt-shift-5 = ["move-node-to-workspace 5", "workspace 5"]
+alt-shift-6 = ["move-node-to-workspace 6", "workspace 6"]
+alt-shift-7 = ["move-node-to-workspace 7", "workspace 7"]
+alt-shift-8 = ["move-node-to-workspace 8", "workspace 8"]
+alt-shift-9 = ["move-node-to-workspace 9", "workspace 9"]
+alt-shift-cmd-1 = "move-node-to-workspace 1"
+alt-shift-cmd-2 = "move-node-to-workspace 2"
+alt-shift-cmd-3 = "move-node-to-workspace 3"
+alt-shift-cmd-4 = "move-node-to-workspace 4"
+alt-shift-cmd-5 = "move-node-to-workspace 5"
+alt-shift-cmd-6 = "move-node-to-workspace 6"
+alt-shift-cmd-7 = "move-node-to-workspace 7"
+alt-shift-cmd-8 = "move-node-to-workspace 8"
+alt-shift-cmd-9 = "move-node-to-workspace 9"
+alt-tab = "workspace next --wrap-around"
+alt-shift-tab = "workspace prev --wrap-around"
+alt-ctrl-tab = "workspace-back-and-forth"
+alt-s = "workspace S"
+alt-cmd-s = "move-node-to-workspace S"
+alt-ctrl-cmd-c = "exec-and-forget jt-capture region"
+alt-shift-ctrl-cmd-c = "exec-and-forget jt-capture record"
+alt-ctrl-a = "exec-and-forget jt-shell sound"
+alt-ctrl-b = "exec-and-forget jt-shell bluetooth"
+alt-ctrl-n = "exec-and-forget jt-shell network"
+alt-ctrl-p = "exec-and-forget jt-shell power"
+alt-ctrl-cmd-d = "exec-and-forget jt-shell calendar"
+alt-ctrl-v = "exec-and-forget jt-shell clipboard"
+alt-ctrl-e = """exec-and-forget osascript -e 'tell application "System Events" to keystroke space using {control down, command down}'"""
+alt-ctrl-l = "exec-and-forget pmset displaysleepnow"
+alt-ctrl-i = "exec-and-forget jt-toggle awake"
+alt-ctrl-y = "exec-and-forget ~/.local/bin/jt-shell call/answer"
+alt-ctrl-x = "exec-and-forget ~/.local/bin/jt-shell call/decline"
+alt-ctrl-esc = "exec-and-forget ~/.local/bin/jt-shell call/ignore"
+alt-ctrl-g = "exec-and-forget open -g jtshell://pods/phone"
+alt-ctrl-d = "exec-and-forget open -g jtshell://drop"
+alt-ctrl-shift-n = "exec-and-forget jt-toggle night"
+alt-ctrl-h = "exec-and-forget jt-exit toggle"
+alt-ctrl-shift-b = "exec-and-forget jt-shell airpods"
+alt-ctrl-shift-p = "exec-and-forget jt-shell phone"
+alt-ctrl-m = "exec-and-forget jt-shell music"
+alt-shift-cmd-m = "exec-and-forget JT_W=84 JT_H=24 jt-float jt-np"
+alt-shift-cmd-t = "exec-and-forget jt-tui ssh -t root@192.168.1.200 btop"
+alt-comma = "exec-and-forget jt-shell notifications"
+alt-n = "exec-and-forget jt-shell notifications"
+alt-ctrl-r = "exec-and-forget jt-relay-toggle"
+alt-ctrl-s = "exec-and-forget jt-shell srv"
+alt-r = 'mode resize'
+alt-shift-semicolon = 'mode service'
+
+[mode.resize.binding]
+h = 'resize width -60'
+l = 'resize width +60'
+k = 'resize height -60'
+j = 'resize height +60'
+esc = 'mode main'
+enter = 'mode main'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+t = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+# home for each kind of app: 1 terminal · 2 web · 3 code · 4 music/video · 5 chat · 6 notes
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.bitwarden.desktop'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.objective-see.lulu.app'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'io.tailscale.ipn.macsys'
+run = 'layout floating'
+[[on-window-detected]]
+if.window-title-regex-substring = '^jt-'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.raycast.macos'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'layout tiling'
+[[on-window-detected]]
+if.app-id = 'com.jellstrip.picker'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.jellstrip.shell'
+run = 'layout floating'

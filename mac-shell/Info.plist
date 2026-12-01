@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.jellstrip.shell</string><key>CFBundleName</key><string>a@</string>
+<key>CFBundleExecutable</key><string>jt-shell</string><key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string><key>LSUIElement</key><true/><key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>a@ connects your AirPods and other Bluetooth devices from the top bar.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>macOS only shows the Wi-Fi network name to apps allowed to use location. a@ never stores or sends it.</string><key>NSLocationUsageDescription</key><string>macOS only shows the Wi-Fi network name to apps allowed to use location.</string>
+<key>NSAudioCaptureUsageDescription</key><string>a@ reads the sound your Mac is playing only to draw the music visualiser. Nothing is recorded or sent.</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>a@ shell</string><key>CFBundleURLSchemes</key><array><string>jtshell</string></array></dict></array>
+</dict></plist>

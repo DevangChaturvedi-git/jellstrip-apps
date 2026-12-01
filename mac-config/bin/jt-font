@@ -1,0 +1,4 @@
+#!/bin/bash
+f=$(printf '%s\n' "JetBrainsMono Nerd Font" "GeistMono Nerd Font" "CaskaydiaMono Nerd Font" | jt-pick "font"); [ -z "$f" ] && exit 0
+sed -i '' -E "s/^font-family = .*/font-family = \"$f\"/" ~/.config/ghostty/config; echo "$f" > ~/.config/jellstrip/font; sketchybar --reload
+osascript -e "display notification \"$f — new terminal windows use it\" with title \"font\""

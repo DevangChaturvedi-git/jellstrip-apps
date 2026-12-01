@@ -1,0 +1,12 @@
+#!/bin/bash
+# Firefox policies for macOS through its managed-preferences file (no need to touch the app itself)
+P=/tmp/org.mozilla.firefox.plist
+plutil -convert xml1 -o - "$HOME/Desktop/octo-src/claude-relay/mac/jt-secure/policies.json" > /tmp/pol.plist
+/usr/bin/python3 - <<'PY'
+import json, plistlib, os
+pol = json.load(open(os.path.expanduser("~/Desktop/octo-src/claude-relay/mac/jt-secure/policies.json")))["policies"]
+pol["EnterprisePoliciesEnabled"] = True
+plistlib.dump(pol, open("/tmp/org.mozilla.firefox.plist", "wb"))
+PY
+sudo cp "$P" /Library/Preferences/org.mozilla.firefox.plist && sudo chmod 644 /Library/Preferences/org.mozilla.firefox.plist && echo "  ✓ Firefox policies set — quit and reopen Firefox (check about:policies)"
+n=0; for p in "$HOME/Library/Application Support/Firefox/Profiles/"*/; do [ -d "$p" ] && cp "$HOME/Desktop/octo-src/claude-relay/mac/jt-secure/user.js" "$p/user.js" && n=$((n+1)); done; jt-firefox-theme >/dev/null; echo "  ✓ Firefox privacy settings in $n profile(s)"

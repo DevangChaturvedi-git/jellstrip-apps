@@ -1,0 +1,5 @@
+#!/bin/bash
+# send the Mac clipboard to the phone through the hub
+J=$(curl -s -m 4 https://yt.adi.arpa/hub/devices); P=$(echo "$J" | jq -r '[.devices[]|select(.kind=="phone")][0].id'); M=$(echo "$J" | jq -r '[.devices[]|select(.kind=="mac")][0].id')
+pbpaste | jq -Rs --arg to "$P" --arg f "$M" '{to:$to,from:$f,type:"share",what:"clip",text:.}' | curl -s -m 5 -X POST https://yt.adi.arpa/hub/send -H 'Content-Type: application/json' -d @- >/dev/null \
+  && jt-notify "Sent to phone" "clipboard" "󰄜" || jt-notify "Couldn't reach phone" "" "󰥐"

@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+# a@ now playing — terminal music player: song + smooth wave bars in your theme colours (no flicker)
+import json, math, os, select, subprocess, sys, termios, threading, time, tty, shutil
+def col(k, d):
+    try:
+        for p in open(os.path.expanduser("~/.config/jellstrip/colors.sh")).read().replace("\n", ";").split(";"):
+            if p.strip().startswith(k + "="): v = int(p.split("=")[1].strip()[2:], 16); return ((v >> 16) & 255, (v >> 8) & 255, v & 255)
+    except Exception: pass
+    return d
+A, F, D = col("ACCENT", (48, 209, 88)), col("FG", (220, 220, 220)), col("DIM", (90, 90, 90))
+fg = lambda c: "\x1b[38;2;%d;%d;%dm" % c
+mix = lambda a, b, t: tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+st = {"t": "", "a": "", "al": "", "d": 0.0, "p": 0.0, "on": False, "at": time.time(), "app": ""}
+def poll():
+    while True:
+        try:
+            j = json.loads(subprocess.run(["/opt/homebrew/bin/media-control", "get"], capture_output=True, text=True, timeout=3).stdout or "null") or {}
+            ts = time.time()
+            try:
+                import datetime; ts = datetime.datetime.strptime(j.get("timestamp", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
+            except Exception: pass
+            st.update(t=j.get("title", ""), a=j.get("artist", ""), al=j.get("album", ""), d=j.get("duration") or 0, p=j.get("elapsedTime") or 0,
+                      on=bool(j.get("playing")), at=ts, rate=j.get("playbackRate") or 1, app=(j.get("bundleIdentifier") or "").split(".")[-1])
+        except Exception: pass
+        time.sleep(1.5)
+def mc(c): subprocess.Popen(["/opt/homebrew/bin/media-control", c], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+threading.Thread(target=poll, daemon=True).start()
+fd = sys.stdin.fileno(); old = termios.tcgetattr(fd); tty.setcbreak(fd)
+sys.stdout.write("\x1b[?1049h\x1b[?25l\x1b[2J"); B = " ▁▂▃▄▅▆▇█"
+cur = []; last_size = None; touched = 0
+def live():
+    try:
+        if time.time() - os.path.getmtime("/tmp/jt-spectrum") > 0.6: return None
+        v = [float(x) for x in open("/tmp/jt-spectrum").read().split()]
+        return v if len(v) > 8 else None
+    except Exception: return None
+try:
+    while True:
+        w, h = shutil.get_terminal_size(); now = time.time()
+        if now - touched > 1:
+            touched = now
+            try: open("/tmp/jt-spectrum.want", "a").close(); os.utime("/tmp/jt-spectrum.want")
+            except Exception: pass
+        spec = live()
+        if (w, h) != last_size: sys.stdout.write("\x1b[2J"); last_size = (w, h)
+        pos = min(st["d"] or 1e9, st["p"] + ((now - st["at"]) * st.get("rate", 1) if st["on"] else 0))
+        L = []
+        tag = ("▶ NOW PLAYING" + ("  · live" if spec else "")) if st["on"] else ("❚❚ PAUSED" if st["t"] else "◼ NOTHING PLAYING")
+        L += ["", "  " + fg(A) + "\x1b[1m" + tag + "\x1b[0m" + fg(D) + ("   " + st["app"] if st["app"] else ""), ""]
+        title = (st["t"] or "—").upper()
+        if len(title) > w - 6: k = int(now * 4) % (len(title) + 6); title = (title + "      " + title)[k:k + w - 6]
+        L.append("  " + fg(A) + "\x1b[1m" + title + "\x1b[0m")
+        L.append("  " + fg(F) + " · ".join(x for x in (st["a"], st["al"]) if x).lower()[: w - 4])
+        L.append("")
+        rows = max(4, h - 13); n = max(10, (w - 4) // 2)
+        if len(cur) != n: cur = [0.0] * n
+        for i in range(n):
+            tgt = 0.12
+            if spec:
+                x = i / max(1, n - 1) * (len(spec) - 1); a = int(x); f = x - a
+                v = spec[a] * (1 - f) + spec[min(len(spec) - 1, a + 1)] * f
+                tgt = v * rows
+            elif st["on"]:
+                v = (0.5 + 0.5 * math.sin(now * (1.6 + (i % 7) * 0.22) + i * 0.7)) * (0.5 + 0.5 * abs(math.sin(now * 0.6 + i * 0.21)))
+                v *= 0.35 + 0.65 * math.exp(-((i - n * 0.35) / (n * 0.55)) ** 2)
+                tgt = v * rows
+            cur[i] += (tgt - cur[i]) * (0.55 if spec else 0.22)          # ease towards the target → smooth, no jitter
+        for r in range(rows, 0, -1):
+            c = fg(mix(A, D, (r - 1) / max(1, rows - 1) * 0.8)); line = "  " + c
+            for v in cur:
+                f = max(0.0, min(1.0, v - (r - 1))); line += (B[int(f * 8)] if f > 0 else " ") + " "
+            L.append(line)
+        bw = max(10, w - 18); fill = int(bw * pos / st["d"]) if st["d"] else 0
+        t = lambda x: "%02d:%02d" % (int(x) // 60, int(x) % 60)
+        L += ["", "  " + fg(A) + t(pos) + " " + "━" * fill + "●" + fg(D) + "─" * max(0, bw - fill) + " " + t(st["d"]), "",
+              "  " + fg(D) + "space play/pause   ← → track   q quit"]
+        frame = "\x1b[?2026h\x1b[H" + "".join(l + "\x1b[0m\x1b[K\n" for l in L[: h - 1]) + "\x1b[J\x1b[?2026l"
+        sys.stdout.write(frame); sys.stdout.flush()
+        if select.select([sys.stdin], [], [], 1 / 30)[0]:
+            c = os.read(fd, 3)
+            if c in (b"q", b"Q", b"\x1b"): break
+            if c == b" ": mc("toggle-play-pause"); st["on"] = not st["on"]; st["at"] = time.time(); st["p"] = pos
+            if c in (b"\x1b[C", b"n"): mc("next-track")
+            if c in (b"\x1b[D", b"p", b"b"): mc("previous-track")
+finally:
+    termios.tcsetattr(fd, termios.TCSADRAIN, old); sys.stdout.write("\x1b[?25h\x1b[?1049l"); sys.stdout.flush()

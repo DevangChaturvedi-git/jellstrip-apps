@@ -1,0 +1,4 @@
+#!/bin/bash
+P="$HOME/.config/sketchybar/plugins"
+case "$1" in hub) "$P/hubpop.sh"; set -- phone;; volume) "$P/volpop.sh";; bt) "$P/btpop.sh";; net) "$P/netpop.sh";; battery) "$P/battery.sh" pop;; clock) "$P/calendar.sh";; style) "$P/stylepop.sh";; esac
+sketchybar --set "$1" popup.drawing=toggle

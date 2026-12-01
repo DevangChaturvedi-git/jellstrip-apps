@@ -1,0 +1,5 @@
+#!/bin/bash
+# jt-pick "title" < options  → prints chosen line (Omarchy walker look)
+source "$HOME/.config/jellstrip/term-colors.sh" 2>/dev/null
+fzf --reverse --no-info --no-scrollbar --cycle --prompt="$1 › " --pointer='▍' --marker='' --border=none --padding=1,2 \
+  --color="bg:-1,bg+:-1,fg:${FZ_DIM:-8},fg+:${FZ_FG:-15},hl:${FZ_AC:-2},hl+:${FZ_AC:-2},prompt:${FZ_AC:-2},pointer:${FZ_AC:-2},gutter:-1" "${@:2}"

@@ -1,0 +1,88 @@
+# key	shown	section	what	action (a: aerospace · x: shell)
+alt-space	⌥ space	menus	a@ menu (omarchy menu)	x:jt-shell menu
+alt-cmd-space	⌥ ⌘ space	menus	search apps & everything	x:jt-shell menu
+alt-k	⌥ K	menus	keybindings	x:jt-shell keys
+alt-esc	⌥ esc	menus	system menu	x:jt-shell menu/system
+alt-ctrl-c	⌥ ⌃ C	menus	capture menu	x:jt-shell menu/trigger
+alt-ctrl-o	⌥ ⌃ O	menus	toggle menu	x:jt-shell menu/trigger
+alt-ctrl-space	⌥ ⌃ space	style	background switcher	x:jt-shell background
+alt-ctrl-w	⌥ ⌃ W	style	background switcher	x:jt-shell background
+alt-ctrl-shift-space	⌥ ⌃ ⇧ space	style	theme menu	x:jt-shell theme
+alt-ctrl-t	⌥ ⌃ T	style	theme menu	x:jt-shell theme
+alt-backspace	⌥ ⌫	style	terminal transparency on/off	x:jt-toggle transparency
+alt-shift-backspace	⌥ ⇧ ⌫	style	window gaps on/off	x:jt-toggle gaps
+alt-shift-space	⌥ ⇧ space	style	top bar on/off	x:jt-toggle bar
+alt-enter	⌥ ↵	apps	terminal (ghostty)	x:jt-newterm
+alt-shift-enter	⌥ ⇧ ↵	apps	browser	x:open -a Firefox
+alt-shift-b	⌥ ⇧ B	apps	browser	x:open -a Firefox
+alt-shift-f	⌥ ⇧ F	apps	file manager	x:open ~
+alt-shift-n	⌥ ⇧ N	apps	editor (neovim)	x:jt-tui nvim
+alt-shift-c	⌥ ⇧ C	apps	vs code	x:open -a "Visual Studio Code"
+alt-shift-o	⌥ ⇧ O	apps	obsidian	x:open -a Obsidian
+alt-shift-slash	⌥ ⇧ /	apps	passwords	x:open -a Bitwarden
+alt-shift-a	⌥ ⇧ A	apps	claude	x:open -a Claude
+alt-shift-ctrl-a	⌥ ⇧ ⌃ A	apps	claude code (terminal agent)	x:jt-tui claude
+alt-shift-t	⌥ ⇧ T	apps	activity (btop)	x:jt-tui btop
+alt-shift-q	⌥ ⇧ Q	apps	calculator	x:open -a Calculator
+alt-shift-y	⌥ ⇧ Y	server	adi@yt	x:open https://yt.adi.arpa/adi/
+alt-shift-m	⌥ ⇧ M	server	music	x:open "https://yt.adi.arpa/adi/#/music"
+alt-shift-s	⌥ ⇧ S	server	adi@search	x:open https://search.adi.arpa/
+alt-shift-j	⌥ ⇧ J	server	jellyfin	x:open -a "Jellyfin Media Player"
+alt-shift-d	⌥ ⇧ D	server	docker on the server	x:jt-tui ssh -t root@192.168.1.200 pct exec 101 -- lazydocker
+alt-shift-p	⌥ ⇧ P	server	server shell	x:jt-tui ssh root@192.168.1.200
+alt-w	⌥ W	windows	close window	a:close --quit-if-last-window
+alt-q	⌥ Q	windows	close window	a:close --quit-if-last-window
+alt-j	⌥ J	windows	toggle split	a:layout tiles horizontal vertical
+alt-t	⌥ T	windows	float / tile	a:layout floating tiling
+alt-o	⌥ O	windows	pop window out (float)	a:layout floating
+alt-f	⌥ F	windows	fullscreen (keeps bar)	a:fullscreen
+alt-ctrl-f	⌥ ⌃ F	windows	macOS fullscreen	a:macos-native-fullscreen
+alt-l	⌥ L	windows	cycle layout (tiles / stack)	a:layout tiles accordion
+alt-m	⌥ M	windows	minimize	a:macos-native-minimize
+alt-left	⌥ ←	windows	focus left	a:focus left
+alt-right	⌥ →	windows	focus right	a:focus right
+alt-up	⌥ ↑	windows	focus up	a:focus up
+alt-down	⌥ ↓	windows	focus down	a:focus down
+alt-shift-left	⌥ ⇧ ←	windows	swap left	a:move left
+alt-shift-right	⌥ ⇧ →	windows	swap right	a:move right
+alt-shift-up	⌥ ⇧ ↑	windows	swap up	a:move up
+alt-shift-down	⌥ ⇧ ↓	windows	swap down	a:move down
+alt-minus	⌥ -	windows	narrower	a:resize smart -60
+alt-equal	⌥ =	windows	wider	a:resize smart +60
+alt-shift-minus	⌥ ⇧ -	windows	shorter	a:resize height -60
+alt-shift-equal	⌥ ⇧ =	windows	taller	a:resize height +60
+alt-1	⌥ 1-9	workspaces	go to workspace	a:workspace 1
+alt-shift-1	⌥ ⇧ 1-9	workspaces	move window there and follow	a:move-node-to-workspace 1|workspace 1
+alt-shift-cmd-1	⌥ ⇧ ⌘ 1-9	workspaces	move window there quietly	a:move-node-to-workspace 1
+alt-tab	⌥ tab	workspaces	next workspace	a:workspace next --wrap-around
+alt-shift-tab	⌥ ⇧ tab	workspaces	previous workspace	a:workspace prev --wrap-around
+alt-ctrl-tab	⌥ ⌃ tab	workspaces	last used workspace	a:workspace-back-and-forth
+alt-s	⌥ S	workspaces	scratchpad	a:workspace S
+alt-cmd-s	⌥ ⌘ S	workspaces	send window to scratchpad	a:move-node-to-workspace S
+alt-ctrl-cmd-c	⌥ ⌃ ⌘ C	capture	screenshot area (saved + clipboard)	x:jt-capture region
+alt-shift-ctrl-cmd-c	⌥ ⇧ ⌃ ⌘ C	capture	screen recording	x:jt-capture record
+alt-ctrl-a	⌥ ⌃ A	panels	audio	x:jt-shell sound
+alt-ctrl-b	⌥ ⌃ B	panels	bluetooth	x:jt-shell bluetooth
+alt-ctrl-n	⌥ ⌃ N	panels	network	x:jt-shell network
+alt-ctrl-p	⌥ ⌃ P	panels	power / battery	x:jt-shell power
+alt-ctrl-cmd-d	⌥ ⌃ ⌘ D	panels	calendar	x:jt-shell calendar
+alt-ctrl-v	⌥ ⌃ V	panels	clipboard history	x:jt-shell clipboard
+alt-ctrl-e	⌥ ⌃ E	panels	emoji	x:osascript -e 'tell application "System Events" to keystroke space using {control down, command down}'
+alt-ctrl-l	⌥ ⌃ L	system	lock	x:pmset displaysleepnow
+alt-ctrl-i	⌥ ⌃ I	system	keep awake on/off	x:jt-toggle awake
+alt-ctrl-shift-n	⌥ ⌃ ⇧ N	system	night light on/off	x:jt-toggle night
+alt-ctrl-h	⌥ ⌃ H	system	traffic via home on/off	x:jt-exit toggle
+alt-ctrl-shift-b	⌥ ⌃ ⇧ B	panels	connect / disconnect airpods	x:jt-shell airpods
+alt-ctrl-shift-p	⌥ ⌃ ⇧ P	panels	phone & connectivity	x:jt-shell phone
+alt-ctrl-m	⌥ ⌃ M	panels	now playing	x:jt-shell music
+alt-shift-cmd-m	⌥ ⇧ ⌘ M	apps	terminal music player	x:JT_W=84 JT_H=24 jt-float jt-np
+alt-shift-cmd-t	⌥ ⇧ ⌘ T	server	server stats (btop)	x:jt-tui ssh -t root@192.168.1.200 btop
+alt-comma	⌥ ,	panels	notifications	x:jt-shell notifications
+alt-n	⌥ N	panels	notifications	x:jt-shell notifications
+alt-ctrl-r	⌥ ⌃ R	system	claude access (relay) on/off	x:jt-relay-toggle
+alt-ctrl-s	⌥ ⌃ S	server	server panel (status, apps, backups)	x:jt-shell srv
+alt-ctrl-y	⌥ ⌃ Y	phone	call: answer on phone	x:jt-shell call/answer
+alt-ctrl-x	⌥ ⌃ X	phone	call: decline	x:jt-shell call/decline
+alt-ctrl-esc	⌥ ⌃ esc	phone	call: ignore (silence, music back on)	x:jt-shell call/ignore
+alt-ctrl-g	⌥ ⌃ G	phone	AirPods to phone	x:open -g jtshell://pods/phone
+alt-ctrl-d	⌥ ⌃ D	phone	Drop: my QR to receive files	x:open -g jtshell://drop

@@ -1,0 +1,14 @@
+#!/bin/bash
+# background switcher — current theme's Omarchy wallpapers + your own (~/Pictures/Wallpapers). jt-bg [next|file]
+D="$HOME/.config/jellstrip"; T=$(cat "$D/theme" 2>/dev/null || echo matte-black); C="$HOME/.cache/jellstrip/bg"; mkdir -p "$C" ~/Pictures/Wallpapers
+dir="$D/themes/$T"; [ -d "$dir" ] || dir="$HOME/.local/share/omarchy/themes/$T"
+list(){ ls -1 "$dir"/backgrounds/* ~/Pictures/Wallpapers/* 2>/dev/null; }
+set_bg(){ f=$1; case "$f" in *.webp|*.WEBP) o="$C/$T-$(basename "${f%.*}").jpg"; [ -f "$o" ] || sips -s format jpeg "$f" --out "$o" >/dev/null 2>&1; f=$o;; esac
+  osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$f\"" && echo "$1" > "$D/bg"; }
+case "$1" in
+ next) cur=$(cat "$D/bg" 2>/dev/null); n=$(list | awk -v c="$cur" 'f{print;exit} $0==c{f=1}'); set_bg "${n:-$(list | head -1)}";;
+ first) set_bg "$(list | head -1)";;
+ ?*) set_bg "$1";;
+ *) list | jt-pick "background" --header='enter  set · esc  back' --header-first --bind 'enter:execute-silent(jt-bg {})' --with-nth=-1 --delimiter=/ \
+     --preview 'chafa -f kitty --animate=off -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}' --preview-window=right,64%,border-none;;
+esac

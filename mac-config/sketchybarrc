@@ -1,0 +1,48 @@
+#!/bin/bash
+# a@ bar v6 — Omarchy look; every click opens a keyboard-driven a@ panel (esc / click away closes)
+P="$HOME/.config/sketchybar/plugins"; S="$HOME/.local/bin/jt-shell"
+source "$HOME/.config/jellstrip/colors.sh"
+FONT="$(cat "$HOME/.config/jellstrip/font" 2>/dev/null || echo 'JetBrainsMono Nerd Font')"
+sketchybar --bar position=top height=38 notch_width=212 color=$BARBG blur_radius=60 border_width=0 margin=0 y_offset=0 padding_left=14 padding_right=6 topmost=window shadow=off sticky=on font_smoothing=on
+sketchybar --default updates=when_shown icon.font="JetBrainsMono Nerd Font Propo:Bold:15.0" label.font="Geist:Medium:12.5" icon.color=$FG label.color=$FG \
+  padding_left=1 padding_right=1 icon.padding_left=6 icon.padding_right=6 label.padding_left=0 label.padding_right=8 background.drawing=off background.height=26 background.corner_radius=7
+sketchybar --add event aerospace_workspace_change --add event aerospace_focus_change --add event jt_toggle --add event bt_change --add event media_change
+
+# left: a@ menu · workspaces · current app
+PILL="background.drawing=on background.color=${ITEMA:-$ITEM} background.height=26 background.corner_radius=13 background.border_width=1 background.border_color=${HAIR:-0x1fffffff}"
+# brand: "a" + green "@", exactly like adi@ in the apps
+sketchybar --add item logo left --set logo icon="a" icon.font="$FONT:ExtraBold:15.0" icon.color=$FG icon.padding_left=6 icon.padding_right=0 \
+  label="@" label.font="$FONT:ExtraBold:15.0" label.color=$ACCENT label.padding_left=0 label.padding_right=6 padding_right=8 click_script="$S menu"
+for s in 1 2 3 4 5 6 7 8 9 S; do
+  sketchybar --add item space.$s left --set space.$s icon="$s" icon.font="Geist:SemiBold:12.5" icon.width=22 icon.align=center icon.padding_left=2 icon.padding_right=2 \
+    label.font="sketchybar-app-font:Regular:13.0" label.padding_left=0 label.padding_right=8 background.color=$ACCENT background.height=20 background.corner_radius=10 \
+    padding_left=2 padding_right=2 click_script="aerospace workspace $s"
+done
+sketchybar --add item spaces left --set spaces drawing=off updates=on script="$P/spaces.sh" \
+  --subscribe spaces aerospace_workspace_change aerospace_focus_change space_windows_change front_app_switched system_woke
+sketchybar --add bracket wsp '/space\..*/' --set wsp $PILL
+sketchybar --add item front left --set front updates=on icon.font="sketchybar-app-font:Regular:14.0" icon.color=$DIM label.color=$DIM label.max_chars=24 padding_left=10 script="$P/front.sh" \
+  --subscribe front front_app_switched aerospace_focus_change
+
+# right (rightmost first): clock · battery · [phone airpods bluetooth wifi sound] · now playing
+sketchybar --add item corner right --set corner width=2
+sketchybar --add item bell right --set bell icon="" icon.background.drawing=on icon.background.image="$HOME/.config/jellstrip/icons/bell-dim.png" icon.background.image.scale=0.5 icon.padding_left=6 icon.padding_right=2 label.drawing=off label.font="$FONT:Bold:11.0" label.color=$ACCENT label.padding_right=4 click_script="$S notifications"
+sketchybar --add item clock right --set clock update_freq=15 script="$P/clock.sh" icon.drawing=off label.font="Geist:SemiBold:13.0" label.padding_left=10 label.padding_right=4 click_script="$S calendar"
+sketchybar --add item battery right --set battery update_freq=120 script="$P/battery.sh" icon.padding_right=4 label.padding_right=6 click_script="$S power" --subscribe battery power_source_change system_woke
+sketchybar --add item gap0 right --set gap0 width=8
+sketchybar --add bracket sys battery clock bell --set sys $PILL
+sketchybar --add item volume right --set volume script="$P/volume.sh" icon.padding_left=7 icon.padding_right=9 click_script="$S sound" --subscribe volume volume_change
+sketchybar --add item net right --set net update_freq=60 script="$P/net.sh" icon.padding_left=7 icon.padding_right=7 click_script="$S network" --subscribe net system_woke wifi_change
+sketchybar --add item bt right --set bt update_freq=30 script="$P/bt.sh" icon.padding_left=7 icon.padding_right=7 click_script="$S bluetooth" --subscribe bt system_woke bt_change
+sketchybar --add item airpods right --set airpods drawing=off icon.padding_left=7 icon.padding_right=3 label.padding_right=7 click_script="$S bluetooth"
+sketchybar --add item server right --set server update_freq=60 script="$P/server.sh" icon.padding_left=8 icon.padding_right=6 click_script="$S srv" --subscribe server system_woke
+sketchybar --add item phone right --set phone update_freq=45 script="$P/hub.sh" icon.padding_left=9 icon.padding_right=3 label.padding_right=7 click_script="$S phone" --subscribe phone system_woke bt_change
+sketchybar --add bracket conn server phone airpods bt net volume --set conn $PILL
+sketchybar --add item gap1 right --set gap1 width=10
+sketchybar --add item media q --set media padding_right=8 update_freq=20 script="$P/media.sh" icon.color=$ACCENT icon.font="JetBrainsMono Nerd Font Propo:Bold:14.0" label.font="Geist:Medium:12.0" label.color=$FG label.max_chars=24 scroll_texts=on label.scroll_duration=180 \
+  $PILL icon.padding_left=10 label.padding_right=10 click_script="$S music" --subscribe media media_change
+sketchybar --add item srv right --set srv drawing=off icon="󰒎" icon.color=$RED label="server" label.color=$RED click_script="$S network"
+sketchybar --add item toggles right --set toggles script="$P/toggles.sh" update_freq=30 icon.color=$ACCENT label.drawing=off click_script="$S menu/trigger" --subscribe toggles jt_toggle
+# tray of menu-bar app icons removed (needed Screen Recording; showed blank squares)
+sketchybar --update
+sketchybar --trigger aerospace_focus_change

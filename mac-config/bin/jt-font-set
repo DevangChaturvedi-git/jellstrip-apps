@@ -1,0 +1,17 @@
+#!/bin/bash
+# jt-font-set "Family Name" — one font everywhere: top bar, a@ panels, Ghostty, Firefox, VS Code
+f="$1"; [ -z "$f" ] && exit 1
+echo "$f" > "$HOME/.config/jellstrip/font"
+sed -i '' -E "s/^font-family = .*/font-family = \"$f\"/" "$HOME/.config/ghostty/config"; jt-ghostty-reload
+sketchybar --reload
+jt-firefox-theme >/dev/null 2>&1
+V="$HOME/Library/Application Support/Code/User/settings.json"
+[ -f "$V" ] && /usr/bin/python3 - "$V" "$f" <<'PY'
+import json, sys, re
+p, f = sys.argv[1], sys.argv[2]
+try: s = json.loads(re.sub(r"^\s*//.*$", "", open(p).read(), flags=re.M) or "{}")
+except Exception: s = {}
+s["editor.fontFamily"] = f"'{f}', monospace"; s["terminal.integrated.fontFamily"] = f"'{f}'"; s["editor.fontLigatures"] = True
+json.dump(s, open(p, "w"), indent=2)
+PY
+open -g "jtshell://notify?t=Font&b=$(/usr/bin/python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$f")&i=%F3%B0%9B%96"

@@ -1,0 +1,4 @@
+#!/bin/bash
+a=$(osascript -e "button returned of (display dialog \"$1 the Mac?\" buttons {\"cancel\",\"$1\"} default button \"cancel\" with icon caution)" 2>/dev/null)
+[ "$a" = restart ] && osascript -e 'tell app "System Events" to restart'
+[ "$a" = shutdown ] && osascript -e 'tell app "System Events" to shut down'

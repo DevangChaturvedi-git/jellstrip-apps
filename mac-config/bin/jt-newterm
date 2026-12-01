@@ -1,0 +1,4 @@
+#!/bin/bash
+# ⌥↵ — new Ghostty window in the same app (so theme changes reach it instantly)
+if pgrep -x ghostty >/dev/null; then osascript -e 'tell application "Ghostty" to new window' -e 'tell application "Ghostty" to activate' >/dev/null 2>&1 || open -na Ghostty
+else open -a Ghostty; fi

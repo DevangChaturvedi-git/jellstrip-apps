@@ -1,0 +1,31 @@
+#!/bin/bash
+# a@ menu — Omarchy-style. esc goes back, toggles stay open, launching closes. jt-menu [section]
+go(){ nohup /bin/zsh -lc "$*" >/dev/null 2>&1 & sleep 0.15; exit 0; }
+run(){ /bin/zsh -lc "$*" >/dev/null 2>&1; }
+pick(){ local t=$1; shift; printf '%s\n' "$@" | jt-pick "$t" --header="$( [ "$t" = a@ ] && echo 'esc  close' || echo 'esc  back')" --header-first; }
+on(){ [ -f "$HOME/.config/jellstrip/state/$1" ] && echo "●" || echo "○"; }
+sub(){ case "$1" in
+ apps)    go jt-shell menu;;
+ learn)   c=$(pick learn "󰌌  keybindings" "󰈙  omarchy manual" "󰖟  aerospace guide")
+          case "$c" in *keybind*) jt-keys;; *omarchy*) go open https://learn.omacom.io/2/the-omarchy-manual;; *aero*) go open https://nikitabobko.github.io/AeroSpace/guide;; esac;;
+ trigger) while :; do c=$(pick trigger "󰄀  capture" "󰔡  toggle"); [ -z "$c" ] && return; sub "${c#*  }"; done;;
+ capture) c=$(pick capture "󰹑  screenshot area" "󰍹  screenshot whole screen" "󰑋  screen recording" "󰏘  colour picker")
+          case "$c" in *area) go jt-capture region;; *whole*) go jt-capture screen;; *record*) go jt-capture record;; *colour*) go open -a "'Digital Color Meter'";; esac;;
+ toggle)  while :; do ex=$(/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json 2>/dev/null | jq -r '.ExitNodeStatus.Online // false'); [ "$ex" = true ] && ex=● || ex=○
+          c=$(pick toggle "$(on night)  night light" "$(on awake)  keep awake" "$(on barhidden)  hide top bar" "$(on nogaps)  no window gaps" "$ex  traffic via home" "   terminal transparency" "   tiling on / off")
+          [ -z "$c" ] && return
+          case "$c" in *night*) run jt-toggle night;; *awake*) run jt-toggle awake;; *bar) run jt-toggle bar;; *gaps) run jt-toggle gaps;; *home) run jt-exit toggle;; *transp*) run jt-toggle transparency;; *tiling*) run aerospace enable toggle;; esac; done;;
+ style)   while :; do c=$(pick style "󰏘  theme" "󰸉  background" "󰛖  font"); [ -z "$c" ] && return
+          case "$c" in *theme) go jt-picker theme;; *background) go jt-picker background;; *font) jt-font;; esac; done;;
+ server)  c=$(pick server "󰗃  adi@yt" "󰎆  music" "󰍉  adi@search" "󰿎  jellyfin" "󰒋  proxmox" "󰣀  server shell" "󰡨  docker")
+          case "$c" in *yt) go open https://yt.adi.arpa/adi/;; *music) go open "'https://yt.adi.arpa/adi/#/music'";; *search) go open https://search.adi.arpa/;; *jellyfin) go open -a "'Jellyfin Media Player'";;
+            *proxmox) go open https://192.168.1.200:8006/;; *shell) go jt-tui ssh root@192.168.1.200;; *docker) go jt-tui ssh -t root@192.168.1.200 pct exec 101 -- lazydocker;; esac;;
+ install) p=$( { brew formulae; brew casks | sed 's/$/  (app)/'; } 2>/dev/null | jt-pick install --header='type to search · enter installs'); [ -n "$p" ] && { brew install "${p%  (app)}"; read -n1 -s -p 'done — any key'; };;
+ remove)  p=$( { brew leaves; brew list --cask -1 | sed 's/$/  (app)/'; } 2>/dev/null | jt-pick remove); [ -n "$p" ] && { brew uninstall "${p%  (app)}"; read -n1 -s -p 'done — any key'; };;
+ update)  jt-update; read -n1 -s -p 'done — any key';;
+ about)   clear; fastfetch; read -n1 -s;;
+ system)  c=$(pick system "󰌾  lock" "󰒲  sleep" "󰍃  log out" "󰜉  restart" "󰐥  shut down")
+          case "$c" in *lock) go pmset displaysleepnow;; *sleep) go pmset sleepnow;; *log*) go osascript -e "'tell app \"System Events\" to log out'";; *restart) go jt-confirm restart;; *shut*) go jt-confirm shutdown;; esac;;
+esac; }
+if [ -n "$1" ]; then sub "$1"; exit 0; fi
+while :; do c=$(pick a@ "󰀻  apps" "󰧑  learn" "󱓞  trigger" "󰏘  style" "󰒋  server" "󰉉  install" "󰭌  remove" "󰚰  update" "󰋽  about" "󰐥  system"); [ -z "$c" ] && exit 0; sub "${c#*  }"; done

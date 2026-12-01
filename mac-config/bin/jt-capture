@@ -1,0 +1,7 @@
+#!/bin/bash
+d=~/Pictures/Screenshots; mkdir -p $d; f="$d/shot-$(date +%Y%m%d-%H%M%S).png"
+case "$1" in
+ region) screencapture -i "$f";; screen) screencapture "$f";; record) open -b com.apple.screenshot.launcher; exit;;
+esac
+[ -f "$f" ] || exit 0
+osascript -e "set the clipboard to (read (POSIX file \"$f\") as «class PNGf»)"; jt-notify "Screenshot" "saved and copied" "󰹑"

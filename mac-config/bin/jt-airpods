@@ -1,0 +1,10 @@
+#!/bin/bash
+# connect / disconnect your AirPods (⌥⌃⇧B) and send sound to them
+export PATH="/opt/homebrew/bin:$PATH"
+[ "$(blueutil -p)" = 1 ] || { blueutil -p 1; sleep 2; }
+l=$(blueutil --paired --format json | jq -r '[.[] | select(.name|test("airpods";"i"))][0] | "\(.address)\t\(.name)\t\(.connected)"')
+IFS=$'\t' read -r a n c <<< "$l"; [ -z "$a" ] || [ "$a" = null ] && { osascript -e 'display notification "no AirPods paired" with title "bluetooth"'; exit 1; }
+if [ "$c" = true ]; then blueutil --disconnect "$a"; m="$n disconnected"
+else blueutil --connect "$a"; for i in 1 2 3 4 5 6; do sleep 1; SwitchAudioSource -a -t output | grep -qi airpods && break; done
+  d=$(SwitchAudioSource -a -t output | grep -i airpods | head -1); [ -n "$d" ] && SwitchAudioSource -t output -s "$d" >/dev/null; m="$n connected"; fi
+~/.config/sketchybar/plugins/bt.sh >/dev/null 2>&1; jt-notify "$m" "" "󱡏"

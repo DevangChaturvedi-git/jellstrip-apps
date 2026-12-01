@@ -1,0 +1,11 @@
+#!/bin/bash
+S="$HOME/.config/jellstrip/state"; mkdir -p "$S"; G=~/.config/ghostty/config; A=~/.config/aerospace/aerospace.toml; m=""
+case "$1" in
+ night) if [ -f "$S/night" ]; then nightlight off; rm "$S/night"; m="night light off"; else nightlight on; touch "$S/night"; m="night light on"; fi;;
+ awake) if [ -f "$S/awake" ]; then kill "$(cat "$S/awake")" 2>/dev/null; rm "$S/awake"; m="sleep allowed"; else caffeinate -dims & echo $! > "$S/awake"; m="keeping awake"; fi;;
+ bar) if [ -f "$S/barhidden" ]; then sketchybar --bar hidden=off; rm "$S/barhidden"; else sketchybar --bar hidden=on; touch "$S/barhidden"; fi;;
+ gaps) if [ -f "$S/nogaps" ]; then cp "$S/aerospace.gaps" "$A"; rm "$S/nogaps"; else cp "$A" "$S/aerospace.gaps"; sed -i '' -E 's/^(inner\.(horizontal|vertical)|outer\.(left|bottom|right)) *= *[0-9]+/\1 = 0/' "$A"; touch "$S/nogaps"; fi; aerospace reload-config;;
+ transparency) if grep -q '^background-opacity = 1$' $G; then sed -i '' -E 's/^background-opacity = .*/background-opacity = 0.9/' $G; else sed -i '' -E 's/^background-opacity = .*/background-opacity = 1/' $G; fi
+   jt-ghostty-reload;;
+esac
+sketchybar --trigger jt_toggle 2>/dev/null; [ -n "$m" ] && jt-notify "$m" ""

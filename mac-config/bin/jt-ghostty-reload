@@ -1,0 +1,4 @@
+#!/bin/bash
+# reload Ghostty's config in every window (theme, font, transparency) without closing anything
+pgrep -x ghostty >/dev/null || exit 0
+osascript -e 'tell application "Ghostty" to perform action "reload_config" on first terminal' >/dev/null 2>&1

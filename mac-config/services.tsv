@@ -1,0 +1,26 @@
+media	󰗃	adi@yt	https://yt.adi.arpa/adi/
+media	󰎆	music	https://yt.adi.arpa/adi/#/music
+media	󰿎	jellyfin	https://jellyfin.adi.arpa/
+media	󰉏	photos (immich)	https://photos.adi.arpa/
+media	󰐊	requests (jellyseerr)	https://requests.adi.arpa/
+media	󰍉	adi@search	https://search.adi.arpa/
+files	󰉋	files	https://files.adi.arpa/
+files	󰊢	git	https://git.adi.arpa/
+files	󰈦	pdf tools	https://pdf.adi.arpa/
+files	󰌋	vault (bitwarden)	https://vault.adi.arpa/
+files	󰭹	chat (element)	https://chat.adi.arpa/
+files	󰇮	mail	https://mail.adi.arpa/
+downloads	󰒌	radarr	https://radarr.adi.arpa/
+downloads	󰒌	sonarr	https://sonarr.adi.arpa/
+downloads	󰒌	lidarr	https://lidarr.adi.arpa/
+downloads	󰒌	prowlarr	https://prowlarr.adi.arpa/
+downloads	󰇚	torrents	https://torrent.adi.arpa/
+downloads	󰎈	soulseek	https://slskd.adi.arpa/
+admin	󰒋	proxmox	https://pve.adi.arpa/
+admin	󰡨	portainer	https://portainer.adi.arpa/
+admin	󰞟	grafana	https://grafana.adi.arpa/
+admin	󰞟	prometheus	https://prometheus.adi.arpa/
+admin	󰒃	adguard	https://adguard.adi.arpa/
+admin	󰖂	wireguard	https://wg.adi.arpa/
+admin	󰌾	login (authelia)	https://auth.adi.arpa/
+admin	󰇮	mail admin	https://mailadmin.adi.arpa/

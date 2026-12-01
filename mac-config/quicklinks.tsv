@@ -1,0 +1,8 @@
+# keyword<TAB>name<TAB>url   — type "keyword something" in ⌘K; {q} is what you type
+s	Search	https://search.adi.arpa/?q={q}
+yt	adi@yt	https://yt.adi.arpa/adi/#/search?q={q}&m=video
+m	Music	https://yt.adi.arpa/adi/#/search?q={q}&m=music
+gh	GitHub	https://github.com/search?q={q}
+w	Wikipedia	https://en.wikipedia.org/w/index.php?search={q}
+map	Maps	https://www.openstreetmap.org/search?query={q}
+drop	My Drop page	https://adi.tail0e8245.ts.net

@@ -1,0 +1,13 @@
+#!/bin/bash
+# writes a Firefox userChrome.css in the current a@ theme into every Firefox profile
+source "$HOME/.config/jellstrip/colors.sh"; h(){ echo "#${1:4}"; }
+css="/* a@ theme */
+:root { --jt-bg: $(h $BG); --jt-item: $(h $ITEM); --jt-fg: $(h $FG); --jt-dim: $(h $DIM); --jt-acc: $(h $ACCENT); }
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar { background: var(--jt-bg) !important; color: var(--jt-fg) !important; border: none !important; }
+.tab-background { border-radius: 8px !important; }
+.tab-background[selected] { background: var(--jt-item) !important; box-shadow: inset 0 -2px 0 var(--jt-acc) !important; }
+#urlbar-background { background: var(--jt-item) !important; border: 1px solid transparent !important; border-radius: 10px !important; }
+#urlbar[focused] #urlbar-background { border-color: var(--jt-acc) !important; }
+#urlbar, .tab-label { font-family: "$(cat "$HOME/.config/jellstrip/font" 2>/dev/null || echo JetBrainsMono Nerd Font)", monospace !important; font-size: 12px !important; }
+toolbarbutton { fill: var(--jt-fg) !important; }"
+n=0; for p in "$HOME/Library/Application Support/Firefox/Profiles/"*/; do [ -d "$p" ] || continue; mkdir -p "$p/chrome" && printf '%s\n' "$css" > "$p/chrome/userChrome.css" && n=$((n+1)); done; echo $n

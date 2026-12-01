@@ -1,0 +1,4 @@
+#!/bin/bash
+# visual theme / background picker (toggle). jt-picker [theme|background]
+pkill -f "MacOS/jt-picker" && exit 0
+exec "$HOME/Applications/a@ picker.app/Contents/MacOS/jt-picker" "${1:-theme}"

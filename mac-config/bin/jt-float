@@ -1,0 +1,5 @@
+#!/bin/bash
+# centred floating terminal pop-up (Omarchy walker feel). Size: JT_W x JT_H cells.
+W=${JT_W:-90}; H=${JT_H:-22}; X=$(( (1710 - W*8 - 28) / 2 )); Y=180
+open -na Ghostty --args --title=jt-float --window-width=$W --window-height=$H --window-position-x=$X --window-position-y=$Y \
+  --background-opacity=0.97 --window-padding-x=6 --window-padding-y=6 -e /bin/zsh -lc "$*"

@@ -1,0 +1,4 @@
+#!/bin/bash
+# jt-notify "title" "body" [icon] — themed toast from a@
+e(){ /usr/bin/python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$1"; }
+open -g "jtshell://notify?t=$(e "$1")&b=$(e "${2:-}")&i=$(e "${3:-}")"

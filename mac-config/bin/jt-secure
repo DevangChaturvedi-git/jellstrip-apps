@@ -1,0 +1,16 @@
+#!/bin/bash
+# a@ security setup — run once in Ghostty. Asks for your Mac password once; macOS may ask to let Ghostty change Firefox's settings.
+S="$HOME/Desktop/octo-src/claude-relay/mac/jt-secure"; ok(){ printf "  \033[32m✓\033[0m %s\n" "$1"; }; no(){ printf "  \033[33m–\033[0m %s\n" "$1"; }
+echo; echo "  a@ security setup"; echo; sudo -v || exit 1
+grep -q pam_tid /etc/pam.d/sudo_local 2>/dev/null || echo "auth       sufficient     pam_tid.so" | sudo tee /etc/pam.d/sudo_local >/dev/null; ok "Touch ID for sudo"
+F=/usr/libexec/ApplicationFirewall/socketfilterfw
+sudo $F --setglobalstate on >/dev/null && sudo $F --setstealthmode on >/dev/null && sudo $F --setallowsigned on >/dev/null && ok "firewall on + stealth mode" || no "firewall"
+sudo systemsetup -f -setremotelogin off >/dev/null 2>&1 && ok "remote login off" || no "remote login: Settings → General → Sharing → Remote Login off"
+for s in com.apple.screensharing com.apple.smbd; do sudo launchctl bootout system/$s >/dev/null 2>&1; sudo launchctl disable system/$s >/dev/null 2>&1; done; ok "screen sharing + file sharing off"
+sysadminctl -screenLock immediate -password - 2>/dev/null && ok "lock immediately when the screen sleeps" || no "lock: Settings → Lock Screen → require password immediately"
+for a in "Google Chrome" "Arc"; do [ -e "/Applications/$a.app" ] && { osascript -e "quit app \"$a\"" 2>/dev/null; mv "/Applications/$a.app" ~/.Trash/ 2>/dev/null || sudo mv "/Applications/$a.app" ~/.Trash/; }; done; ok "Chrome + Arc moved to Trash"
+sudo rm -rf /Library/Google /Library/LaunchAgents/com.google.* /Library/LaunchDaemons/com.google.* ~/Library/Google ~/Library/LaunchAgents/com.google.* 2>/dev/null; ok "Google updater removed"
+sudo mkdir -p /Applications/Firefox.app/Contents/Resources/distribution && sudo cp "$S/policies.json" /Applications/Firefox.app/Contents/Resources/distribution/policies.json && ok "Firefox: no telemetry, adi@search default, uBlock Origin"
+n=0; for p in "$HOME/Library/Application Support/Firefox/Profiles/"*/; do [ -d "$p" ] && cp "$S/user.js" "$p/user.js" && n=$((n+1)); done
+m=$(jt-firefox-theme); [ "$n" -gt 0 ] && ok "Firefox hardened + themed ($n profile) — restart Firefox" || no "Firefox profile: open Firefox once, then run jt-secure again"
+echo; echo "  done. Restart Firefox to apply its changes."; echo

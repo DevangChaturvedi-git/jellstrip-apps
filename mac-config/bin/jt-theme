@@ -1,0 +1,38 @@
+#!/bin/bash
+# jt-theme [name] — Omarchy themes: bar, borders, terminal, btop, neovim, wallpaper change together
+O="$HOME/.local/share/omarchy"; D="$HOME/.config/jellstrip"; X="$D/themes"
+names(){ { ls -1 "$X"; ls -1 "$O/themes"; } 2>/dev/null | sort -u; }
+prev(){ for d in "$X/$1" "$O/themes/$1"; do [ -f "$d/preview.png" ] && { echo "$d/preview.png"; return; }; ls "$d"/backgrounds/* 2>/dev/null | head -1 && return; done; }
+export -f prev; export O X; export SHELL=/bin/bash
+t=$1
+if [ -z "$t" ]; then names | jt-pick "theme" --header='enter  apply · esc  back' --header-first --bind 'enter:execute-silent(jt-theme {})' \
+  --preview 'chafa -f kitty --animate=off -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} "$(prev {})"' --preview-window=right,64%,border-none; exit 0; fi
+dir="$X/$t"; [ -d "$dir" ] || dir="$O/themes/$t"; [ -f "$dir/colors.toml" ] || { echo "no theme $t"; exit 1; }
+eval "$(awk -F' *= *' '/^[a-z_]+ *= *"/{gsub(/"/,"",$2); print "c_"$1"=\""$2"\""}' "$dir/colors.toml")"
+: "${c_dark_foreground:=$c_muted}" "${c_lighter_background:=$c_selection}" "${c_bright_foreground:=$c_foreground}"
+h(){ echo "0xff${1#\#}"; }; a(){ echo "0x$2${1#\#}"; }
+cat > "$D/colors.sh" <<C
+BG=$(h $c_background); BARBG=$(a $c_background b8); ITEM=$(h $c_lighter_background); ITEMA=$(a $c_lighter_background c0); LINE=$(h $c_selection); FG=$(h $c_foreground); BRIGHT=$(h $c_bright_foreground)
+DIM=$(h $c_dark_foreground); ACCENT=$(h $c_accent); RED=$(h $c_red); AMBER=$(h $c_yellow); GREEN=$(h $c_green); ONACC=$(h $c_background); HAIR=$(a $c_foreground 1f)
+C
+# templates (ghostty, btop) from Omarchy's own
+render(){ s=""; for v in $(set | grep -oE '^c_[a-z_]+' ); do s+="s|{{ ${v#c_} }}|${!v}|g;"; done
+  sed -e "s|{{ selection_background }}|$c_selection|g; s|{{ selection_foreground }}|$c_bright_foreground|g; $s" -e "s|{{ [a-z_]* }}|$c_foreground|g" "$1"; }
+mkdir -p ~/.config/ghostty/themes ~/.config/btop/themes
+render "$O/default/themed/ghostty.conf.tpl" > ~/.config/ghostty/themes/omarchy
+render "$O/default/themed/btop.theme.tpl" > ~/.config/btop/themes/omarchy.theme 2>/dev/null
+[ -f "$dir/neovim.lua" ] && [ -d ~/.config/nvim/lua/plugins ] && cp "$dir/neovim.lua" ~/.config/nvim/lua/plugins/theme.lua
+printf 'FZ_AC="%s"; FZ_FG="%s"; FZ_DIM="%s"\n' "$c_accent" "$c_bright_foreground" "$c_dark_foreground" > "$D/term-colors.sh"
+echo "$t" > "$D/theme"
+pkill -x borders; sed -i '' -E "s/active_color=0x[0-9a-fA-F]+/active_color=$(h $c_accent)/" ~/.config/borders/bordersrc; nohup ~/.config/borders/bordersrc >/dev/null 2>&1 &
+jt-bg first
+jt-firefox-theme >/dev/null 2>&1 &
+( scp -q -o ConnectTimeout=4 ~/.config/btop/themes/omarchy.theme root@192.168.1.200:/root/.config/btop/themes/omarchy.theme && ssh -o ConnectTimeout=4 root@192.168.1.200 'f=/root/.config/btop/btop.conf; [ -f $f ] && sed -i "s/^color_theme = .*/color_theme = \\"omarchy\\"/" $f || printf "color_theme = \\"omarchy\\"\\ntheme_background = False\\n" > $f' ) >/dev/null 2>&1 &   # btop theme to the server too
+open -g "jtshell://icons"; sleep 2; sketchybar --reload   # new SF Symbol colours first, then one reload
+jt-ghostty-reload   # every Ghostty window reloads its colours now
+# macOS accent: nearest of Apple's colours, so Finder/Settings follow the theme
+acc=$(echo "$c_accent" | awk '{h=substr($0,2); r=("0x" substr(h,1,2))+0; g=("0x" substr(h,3,2))+0; b=("0x" substr(h,5,2))+0; mx=r>g?(r>b?r:b):(g>b?g:b); mn=r<g?(r<b?r:b):(g<b?g:b); d=mx-mn; if(d<30){print -1; exit}
+  if(mx==r) h=60*(((g-b)/d)%6); else if(mx==g) h=60*((b-r)/d+2); else h=60*((r-g)/d+4); if(h<0)h+=360
+  if(h<15||h>=345)print 0; else if(h<40)print 1; else if(h<70)print 2; else if(h<170)print 3; else if(h<255)print 4; else if(h<300)print 5; else print 6}')
+defaults write -g AppleAccentColor -int $acc 2>/dev/null; defaults delete -g AppleHighlightColor 2>/dev/null
+jt-notify "Theme" "$t" "󰏘"

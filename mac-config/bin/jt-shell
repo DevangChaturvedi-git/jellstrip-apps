@@ -1,0 +1,4 @@
+#!/bin/bash
+# open an a@ panel: menu | keys | theme | background | sound | bluetooth | network | phone | power | calendar | music | airpods | menu/<section>
+pgrep -qf "a@.app/Contents/MacOS/jt-shell" || { open -g "$HOME/Applications/a@.app"; sleep 0.4; }
+open -g "jtshell://${1:-menu}"

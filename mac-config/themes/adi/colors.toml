@@ -1,0 +1,32 @@
+# adi@ — the same colours as adi@yt, adi@tv and the web apps: pure black, Apple green, soft white
+mode = "dark"
+
+accent = "#30D158"
+selection = "#1C1C1E"
+muted = "#3A3A3C"
+
+background = "#000000"
+dark_background = "#000000"
+darker_background = "#000000"
+lighter_background = "#141416"
+
+foreground = "#ECEFF4"
+dark_foreground = "#8E95A3"
+light_foreground = "#F5F7FA"
+bright_foreground = "#FFFFFF"
+
+red = "#FF453A"
+yellow = "#FFD60A"
+orange = "#FF9F0A"
+green = "#30D158"
+cyan = "#64D2FF"
+blue = "#0A84FF"
+magenta = "#BF5AF2"
+brown = "#AC8E68"
+
+bright_red = "#FF6961"
+bright_yellow = "#FFE55C"
+bright_green = "#4CE07A"
+bright_cyan = "#8CE0FF"
+bright_blue = "#409CFF"
+bright_magenta = "#DA8FFF"

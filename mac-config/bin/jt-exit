@@ -1,0 +1,8 @@
+#!/bin/bash
+# jt-exit on|off|toggle — send all Mac traffic through home (Tailscale exit node)
+T=/Applications/Tailscale.app/Contents/MacOS/Tailscale; NODE=${JT_EXIT_NODE:-dns}
+on=$($T status --json | jq -r 'if .ExitNodeStatus.ID then "true" else "false" end')
+a=$1; [ "$a" = toggle ] && { [ "$on" = true ] && a=off || a=on; }
+if [ "$a" = on ]; then $T set --exit-node="$NODE" --exit-node-allow-lan-access=true 2>&1 | tail -1 && m="traffic now goes through home" || m="home exit not ready yet"
+else $T set --exit-node= && m="traffic now direct"; fi
+sketchybar --trigger system_woke 2>/dev/null; jt-notify "$m" ""
